@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Windows shortcuts (machine-specific absolute paths; recreate locally)
+*.lnk
+
+# Stray/empty files
+codeforrunningthisprogramming.txt

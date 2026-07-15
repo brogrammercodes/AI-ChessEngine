@@ -138,8 +138,11 @@ def findMoveNegaMaxAlphaBeta(gs, validMoves, depth, alpha, beta, turnMultiplier)
     if depth == 0:
         return turnMultiplier * scoreBoard(gs)
     
-    # Check if the current position is in the cache
-    position_key = str(gs.board) + str(gs.whiteToMove)
+    # Check if the current position is in the cache.
+    # NOTE: the key must include the remaining search depth. A score computed
+    # for a shallow node is not valid for a deeper node of the same position,
+    # so caching on board+side alone made the AI return wrong evaluations.
+    position_key = str(gs.board) + str(gs.whiteToMove) + str(depth)
     if position_key in cache:
         return cache[position_key]
     
